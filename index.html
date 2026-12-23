@@ -2,54 +2,51 @@
 <html lang="en">
 <head>
 
-  <script>
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://sahansa.uk" + "/#person",
-    "name": "Sahansa Jayawardhana",
-    "alternateName": "Sahansa J.",
-    "url": "https://sahansa.uk",
-    "image": "https://sahansa.uk" + "/assets/hero.png",
-    "jobTitle": [
-      "Voice-Over Artist",
-      "Announcer",
-      "Software Project Manager",
-      "Writer"
-    ],
-    "description": "Sri Lankan bilingual English and Sinhala voice-over artist, live announcer, writer, and software project manager based in Colombo, Sri Lanka.",
-    "knowsLanguage": [
-      { "@type": "Language", "name": "English", "alternateName": "en" },
-      { "@type": "Language", "name": "Sinhala", "alternateName": "si" }
-    ],
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "University of Peradeniya"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Colombo",
-      "addressCountry": "LK"
-    },
-    "sameAs": [
-      "https://wikidata.org" + "/wiki/Q142886164",
-      "https://linkedin.com" + "/in/sahansajay",
-      "https://youtube.com" + "/@methjaya"
-    ],
-    "knowsAbout": [
-      "Voice-over",
-      "Commercial narration",
-      "Live event announcing",
-      "Audiobook narration",
-      "Software project management",
-      "Enterprise resource planning"
-    ]
-  };
-  const script = document.createElement("script");
-  script.type = "application/ld+json";
-  script.textContent = JSON.stringify(personSchema);
-  document.head.appendChild(script);
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://sahansa.uk",
+  "name": "Sahansa Jayawardhana",
+  "alternateName": "Sahansa J.",
+  "url": "https://sahansa.uk",
+  "image": "https://sahansa.uk",
+  "jobTitle": [
+    "Voice-Over Artist",
+    "Announcer",
+    "Software Project Manager",
+    "Writer"
+  ],
+  "description": "Sri Lankan bilingual English and Sinhala voice-over artist, live announcer, writer, and software project manager based in Colombo, Sri Lanka.",
+  "knowsLanguage": [
+    { "@type": "Language", "name": "English", "alternateName": "en" },
+    { "@type": "Language", "name": "Sinhala", "alternateName": "si" }
+  ],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Peradeniya"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Colombo",
+    "addressCountry": "LK"
+  },
+  "sameAs": [
+    "https://wikidata.org",
+    "https://linkedin.com",
+    "https://youtube.com"
+  ],
+  "knowsAbout": [
+    "Voice-over",
+    "Commercial narration",
+    "Live event announcing",
+    "Audiobook narration",
+    "Software project management",
+    "Enterprise resource planning"
+  ]
+}
 </script>
+
 
 
 <meta charset="utf-8">
