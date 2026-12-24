@@ -389,13 +389,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
 
-
-/* Video lightbox modal */
-.vmodal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:var(--pad);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
-.vmodal.is-open{opacity:1;pointer-events:auto}
+/* Video popup modal */
+.vmodal[hidden]{display:none}
+.vmodal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:var(--pad)}
 .vmodal__backdrop{position:absolute;inset:0;background:rgba(12,11,10,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.vmodal__box{position:relative;z-index:1;width:min(1100px,100%);background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 40px 120px rgba(0,0,0,.7);transform:translateY(14px) scale(.98);transition:transform .45s var(--ease)}
-.vmodal.is-open .vmodal__box{transform:none}
+.vmodal__box{position:relative;z-index:1;width:min(1100px,100%);background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
 .vmodal__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 .vmodal__close{background:none;border:1px solid var(--line);color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:12px;transition:border-color .25s,color .25s}
 .vmodal__close:hover{border-color:var(--signal);color:var(--signal)}
