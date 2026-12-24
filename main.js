@@ -262,4 +262,30 @@
     });
     el.addEventListener('pointerleave', () => { el.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)'; el.style.transform = ''; setTimeout(() => el.style.transition = '', 600); });
   });
+
+  /* ---------- local video modal ---------- */
+  const vmodal = $('#videoModal'), vvideo = $('#vmodalVideo'), vtitle = $('#vmodalTitle');
+  if (vmodal && vvideo) {
+    const closeModal = () => {
+      vmodal.classList.remove('is-open');
+      vmodal.setAttribute('aria-hidden', 'true');
+      vvideo.pause();
+      vvideo.removeAttribute('src');
+      vvideo.load();
+    };
+    $$('.row[data-video]').forEach(r => {
+      r.addEventListener('click', e => {
+        e.preventDefault();
+        vtitle.textContent = r.dataset.title || '';
+        vvideo.src = r.dataset.video;
+        vmodal.classList.add('is-open');
+        vmodal.setAttribute('aria-hidden', 'false');
+        vvideo.play().catch(() => {});
+      });
+    });
+    $$('[data-close]', vmodal).forEach(el => el.addEventListener('click', closeModal));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && vmodal.classList.contains('is-open')) closeModal();
+    });
+  }
 })();
