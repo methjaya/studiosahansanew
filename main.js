@@ -267,8 +267,9 @@
   const vmodal = $('#videoModal'), vvideo = $('#vmodalVideo'), vtitle = $('#vmodalTitle');
   if (vmodal && vvideo) {
     const closeModal = () => {
-      vmodal.classList.remove('is-open');
+      vmodal.hidden = true;
       vmodal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
       vvideo.pause();
       vvideo.removeAttribute('src');
       vvideo.load();
@@ -278,14 +279,16 @@
         e.preventDefault();
         vtitle.textContent = r.dataset.title || '';
         vvideo.src = r.dataset.video;
-        vmodal.classList.add('is-open');
+        vmodal.hidden = false;
         vmodal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
         vvideo.play().catch(() => {});
       });
     });
     $$('[data-close]', vmodal).forEach(el => el.addEventListener('click', closeModal));
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && vmodal.classList.contains('is-open')) closeModal();
+      if (e.key === 'Escape' && !vmodal.hidden) closeModal();
     });
   }
+
 })();
